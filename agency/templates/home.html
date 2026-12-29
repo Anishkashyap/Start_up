@@ -1,0 +1,184 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ brand }} — Web design, development & digital marketing</title>
+  <meta name="description" content="Websites and web apps, SEO, AdSense setup and ongoing digital management from {{ brand }}. Explore example designs and request a call.">
+  <link rel="icon" href="{% static 'agency/mark.svg' %}">
+  <link rel="stylesheet" href="{% static 'agency/site.css' %}">
+  <script defer src="{% static 'agency/site.js' %}"></script>
+</head>
+<body id="home">
+{% include "icons.html" %}
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+  <a class="brand" href="#home"><img src="{% static 'agency/mark.svg' %}" alt="">{{ brand }}</a>
+  <button type="button" class="toggle" aria-expanded="false" aria-controls="main-menu">Menu <span></span></button>
+  <nav id="main-menu" aria-label="Main">
+    <a href="#home" aria-current="location">Home</a>
+    <a href="#overview">How we work</a>
+    <a href="#projects">Our Project Types</a>
+    <a href="#templates">Templates</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact" class="button" data-contact>Contact Us <svg><use href="#arrow"/></svg></a>
+  </nav>
+</div></header>
+<main id="main">
+  <section class="hero">
+    <div class="intro">
+      <div class="kicker"><span></span> Web design &amp; digital marketing</div>
+      <h1>Websites that turn<br>clicks into <em>clients.</em></h1>
+      <p>We build websites and web apps, grow your search traffic,<br> and manage your digital presence from launch onwards.</p>
+      <a class="button" href="#contact">Book a Call <svg><use href="#arrow"/></svg></a>
+      <a class="secondary" href="#templates">View templates <span>↓</span></a>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="browser">
+        <div class="toolbar"><i></i><span>⌕　 yama.example</span><b>＋</b></div>
+        <div class="land">
+          <div class="travel"><strong>◭ Yama</strong><span>Destinations　　 Experiences　　 Our story</span><small>Plan a trip　↗</small></div>
+          <div class="headline">Japan,<br><i>slowly.</i></div>
+          <span class="tour">Explore journeys　→</span>
+        </div>
+      </div>
+      <div class="float analytics">
+        <b>Organic traffic · Demo</b>
+        <div>24.8K <small>↗ 32%</small></div>
+        <svg viewBox="0 0 200 64"><defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#915bff" stop-opacity=".45"/><stop offset="1" stop-color="#915bff" stop-opacity="0"/></linearGradient></defs>
+        <path id="line" d="M0 56 Q13 54 21 44 T43 43 T64 34 T85 31 T109 23 T135 22 T161 13 T197 4" fill="none" stroke="#7040f8" stroke-width="3"/>
+        <path d="M0 56 Q13 54 21 44 T43 43 T64 34 T85 31 T109 23 T135 22 T161 13 T197 4 V64 H0Z" fill="url(#fade)"/></svg>
+      </div>
+      <div class="float ranking"><svg><use href="#search"/></svg><div>Search ranking<strong>#1 on Google</strong></div></div>
+    </div>
+  </section>
+  <section id="overview" class="wrap split reveal">
+    <div>
+      <span class="label">Digital management</span>
+      <h2>What happens<br>after <em>launch?</em></h2>
+      <p>We follow the path from a Google search to a customer enquiry. If visitors leave at the booking form, we test a shorter one and measure the difference.</p>
+      <a class="link" href="#contact">Talk through your project ↗</a>
+    </div>
+    <div class="report" aria-label="Illustrative monthly report">
+      <div class="float summary"><b>Monthly overview</b><span>Sample report</span>
+        <hr>Website enquiries<strong>126</strong>
+        <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="float update"><svg><use href="#check"/></svg>Booking form updated</div>
+    </div>
+  </section>
+  <section id="projects" aria-labelledby="projects-title">
+    <div class="showcase">
+      <div class="wrap story-frame">
+        <div class="story-head">
+          <h2 id="projects-title">Our project types</h2>
+          <div class="steps" role="group" aria-label="Choose a project type">
+            {% for key,title,copy in services %}
+            <button type="button" aria-label="Show {{ title }}" aria-controls="service-{{ key }}">0{{ forloop.counter }}</button>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="stories">
+          {% for key,title,copy in services %}
+          <article class="story" id="service-{{ key }}">
+            <div class="service-art art-{{ key }}" aria-hidden="true"></div>
+            <div class="story-copy">
+              <h3>{{ title }}</h3>
+              <p>{{ copy }}</p>
+              <a class="button" href="#contact" data-contact data-service="{{ title }}">Enquire <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="templates" class="wrap reveal">
+    <span class="label">Templates</span>
+    <h2>Find your <em>starting point.</em></h2>
+    <p>Three concept sites you can adapt to your business.</p>
+    <div class="examples">
+      {% for project in projects %}
+      <article>
+        <div class="art">
+          {% if project.asset %}<img src="{% static project.asset %}" loading="lazy" alt="">{% endif %}
+          <span>{{ project.name }}</span>
+        </div>
+        <h3>{{ project.name }} <small>{{ project.type }}</small></h3>
+        <p>{{ project.description }}</p>
+        <a class="link" href="#contact" data-contact data-template="{{ project.name }}">Use this design <span>↗</span></a>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  <section id="faq" class="wrap reveal">
+    <h2>Common <em>questions.</em></h2>
+    <div>
+      <details><summary>Can you improve my existing site?</summary><p>Yes. Send us the URL and tell us where visitors get stuck. We’ll review the site and suggest which changes to make first.</p></details>
+      <details><summary>What should I prepare for the call?</summary><p>Bring your main goal, a rough list of pages and any websites you like. If you’re unsure about the format, choose “Other” on the form.</p></details>
+      <details><summary>How do you estimate cost and timing?</summary><p>We check the number of pages, content, integrations and custom features, then share a scope, price and schedule for approval.</p></details>
+      <details><summary>Can you manage the site after launch?</summary><p>Yes. We can look after updates, search performance and AdSense placements, with a monthly review of enquiries.</p></details>
+    </div>
+  </section>
+  <section id="contact">
+    <div class="wrap contact-layout">
+      <div>
+        <span class="label">Book a call</span>
+        <h2>See exactly how it works</h2>
+        <p>Tell us what you need. We’ll email you to arrange a free introductory call.</p>
+        <a class="link" href="mailto:{{ email }}">{{ email }}</a>
+      </div>
+      <div id="form-slot">
+        <form method="post" action="{% url 'home' %}#contact" aria-labelledby="form-title">
+          {% csrf_token %}
+          <h3 id="form-title">Tell us about your project</h3>
+          <div id="feedback" role="status">
+            {% if success %}Request received. We’ll email you to arrange a time.{% endif %}
+            {{ form.non_field_errors }}
+            {% if form.errors %}Please review your details or email <a href="mailto:{{ email }}">{{ email }}</a>.{% endif %}
+          </div>
+          <div class="fields">
+            <div><label for="id_name">Full name</label>{{ form.name }}{{ form.name.errors }}</div>
+            <div><label for="id_website_type">Website type</label>{{ form.website_type }}{{ form.website_type.errors }}</div>
+            <div><label for="id_phone">Phone number</label>{{ form.phone }}{{ form.phone.errors }}</div>
+            <div><label for="id_email">Email address</label>{{ form.email }}{{ form.email.errors }}</div>
+            <div class="wide"><label for="id_details">Project details <small>(optional)</small></label>{{ form.details }}{{ form.details.errors }}</div>
+          </div>
+          <button class="button">Submit request <svg><use href="#arrow"/></svg></button>
+        </form>
+      </div>
+    </div>
+  </section>
+  <dialog id="contact-dialog" aria-labelledby="form-title">
+    <button type="button" class="close" aria-label="Close contact form">×</button>
+  </dialog>
+</main>
+<footer id="footer">
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="brand" href="#home"><img src="{% static 'agency/mark.svg' %}" alt="">{{ brand }}</a>
+        <a href="mailto:{{ email }}">{{ email }}</a><a href="tel:{{ phone|cut:' ' }}">{{ phone }}</a>
+      </div>
+      <nav aria-label="Information">
+        {% for title,body in pages.items %}
+        <a href="#info-{{ forloop.counter }}">{{ title }}</a>
+        {% endfor %}
+        <a href="#contact" data-contact>Contact Us</a>
+      </nav>
+    </div>
+    <div class="base">© {% now "Y" %} {{ brand }}. All rights reserved.
+      <div>{% for name,url,icon in socials %}<a href="{{ url }}" aria-label="{{ name }}"><svg><use href="#{{ icon }}"/></svg></a>{% endfor %}</div>
+    </div>
+  </div>
+</footer>
+{% for title,body in pages.items %}
+<section class="info" id="info-{{ forloop.counter }}" aria-label="{{ title }}">
+  <div><a href="#footer" aria-label="Close">×</a><h3>{{ title }}</h3><p>{{ body }}</p><a href="mailto:{{ email }}">{{ email }}</a></div>
+</section>
+{% endfor %}
+<div class="cursor" aria-hidden="true">
+  <svg viewBox="0 0 28 28"><path d="M2 5Q1 1 5 2L24 10Q27 12 23 14L16 16Q15 16 15 18L13 24Q11 27 9 23Z"/></svg>
+</div>
+</body>
+</html>
